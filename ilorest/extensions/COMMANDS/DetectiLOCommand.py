@@ -31,6 +31,7 @@ try:
         ReturnCodes,
         GenBeforeLoginError,
         VnicExistsError,
+        bracket_ipv6,
     )
 except ImportError:
     from ilorest.rdmc_helper import (
@@ -39,6 +40,7 @@ except ImportError:
         ReturnCodes,
         GenBeforeLoginError,
         VnicExistsError,
+        bracket_ipv6,
     )
 
 
@@ -109,7 +111,7 @@ class DetectiLOCommand:
 
     def detect_remote_ilotype(self, options):
         try:
-            path = "https://" + options.url + "/redfish/v1"
+            path = "https://" + bracket_ipv6(options.url) + "/redfish/v1"
             data = make_pqc_session(url=path).get(path, verify=False)
             json_data = data.json()
             Oem_Hpe = json_data["Oem"]["Hpe"]
