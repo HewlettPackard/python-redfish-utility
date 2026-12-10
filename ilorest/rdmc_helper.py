@@ -21,6 +21,7 @@
 from __future__ import unicode_literals
 
 import gzip
+import ipaddress
 import json
 import logging
 import logging.handlers
@@ -545,6 +546,22 @@ def setup_logging_from_json(opts=None):
 
 
 # ---------End of debug logger---------
+
+
+def bracket_ipv6(host):
+    """Wrap a bare IPv6 address in brackets so it can be used as a URL host.
+
+    :param host: Host name or IP address without a scheme.
+    :type host: str
+    :returns: The host, bracketed if it is an IPv6 address.
+    :rtype: str
+    """
+    try:
+        if ipaddress.ip_address(host).version == 6:
+            return "[%s]" % host
+    except ValueError:
+        pass
+    return host
 
 
 class ReturnCodes(object):

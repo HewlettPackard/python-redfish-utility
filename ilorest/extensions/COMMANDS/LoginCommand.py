@@ -59,6 +59,7 @@ try:
         UsernamePasswordRequiredError,
         VnicExistsError,
         VnicLoginError,
+        bracket_ipv6,
     )
 except ModuleNotFoundError:
     from ilorest.rdmc_helper import (
@@ -75,6 +76,7 @@ except ModuleNotFoundError:
         NoAppAccountError,
         GenBeforeLoginError,
         AppAccountExistsError,
+        bracket_ipv6,
     )
 
 from redfish.rest.v1 import ServerDownOrUnreachableError
@@ -529,7 +531,7 @@ class LoginCommand:
 
             # Verify that URL is properly formatted for https://
             if "https://" not in self.url:
-                self.url = "https://" + self.url
+                self.url = "https://" + bracket_ipv6(self.url)
 
             if not (
                 hasattr(options, "user_certificate")
@@ -598,7 +600,7 @@ class LoginCommand:
                 ip = args[0]
                 path = f"{ip}/redfish/v1"
                 if ip and "https://" not in ip:
-                    path = f"https://{ip}/redfish/v1"
+                    path = f"https://{bracket_ipv6(ip)}/redfish/v1"
 
                 # Use urllib3 directly with an explicit PQC ssl_context so that the
                 # correct KEM groups/sigalgs are applied regardless of whether
